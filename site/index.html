@@ -60,13 +60,15 @@ sudo curl -L -o /etc/apt/keyrings/syncthing-archive-keyring.gpg https://syncthin
 sudo apt-get install syncthing</b></pre>
 
                     <p>Installing the package does not start Syncthing. To run it as a
-                        systemd service for your user, enable and start it:</p>
-                    <pre># Enable and start the systemd service (replace "username" with your user):
-<b>sudo systemctl enable syncthing@username.service
-sudo systemctl start syncthing@username.service</b></pre>
+                        systemd user service, enable and start it:</p>
+                    <pre># Enable and start the systemd user service:
+<b>systemctl --user enable syncthing.service
+systemctl --user start syncthing.service</b></pre>
 
                     <p>Syncthing should then be reachable in your browser at
-                        <code>http://127.0.0.1:8384/</code>.</p>
+                        <code>http://127.0.0.1:8384/</code>. For other setups, such as a
+                    system service, see <a href="https://docs.syncthing.net/users/autostart.html#using-systemd">Starting
+                    Syncthing Automatically</a> in the documentation.</p>
 
                 </div>
             </div>
